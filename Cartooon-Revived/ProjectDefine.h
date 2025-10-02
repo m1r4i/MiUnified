@@ -1,0 +1,15 @@
+#pragma once
+// ProjectDefine.h
+#define PROJECT_NAME L"Aquadarts"
+#define PROJECT_VERSION "0.2.0"
+#define PROJECT_AUTHOR "Mirai Tanaka"
+
+#define WINDOW_WIDTH 1980
+#define WINDOW_HEIGHT 1080
+
+#define PROJECT_TITLE "Aquadarts"
+#define DEBUG_LOG_SERVER_ADDR "10.8.1.9"
+#define DEBUG_LOG_SERVER_PORT 5000
+#define DEBUG_PERFORMANCE_SERVER_ADDR "10.8.1.9"
+#define DEBUG_PERFORMANCE_SERVER_PORT 5001
+#define DEBUG_PROJECT_CLIENTID "AQDS_CLIENT"

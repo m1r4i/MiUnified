@@ -1,0 +1,20 @@
+{
+  "shaders": [
+    {
+      "name": "FishEye",
+      "pixelShader": {
+        "path": "PostEffects/PE_FishEye.hlsl",
+        "entryPoint": "main",
+        "target": "ps_5_0"
+      }
+    },
+    {
+      "name": "Sepia",
+      "pixelShader": {
+        "path": "PostEffects/PE_Sepia.hlsl",
+        "entryPoint": "main",
+        "target": "ps_5_0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+	"shaders": [
+		{
+			"name": "ObjectShader",
+			"inputLayout": "BASIC_3D",
+			"vertexShader": {
+				"path": "Shader/VS_Object.hlsl",
+				"entryPoint": "main",
+				"target": "vs_5_0"
+			},
+			"pixelShader": {
+				"path": "Shader/PS_Object.hlsl",
+				"entryPoint": "main",
+				"target": "ps_5_0"
+			}
+		},
+		{
+			"name": "ObjectShaderTest",
+			"inputLayout": "BASIC_3D",
+			"vertexShader": {
+				"path": "Shader/VS_ObjectTest.hlsl",
+				"entryPoint": "main",
+				"target": "vs_5_0"
+			},
+			"pixelShader": {
+				"path": "Shader/PS_Object.hlsl",
+				"entryPoint": "main",
+				"target": "ps_5_0"
+			}
+		},
+		{
+			"name": "Sprite",
+			"inputLayout": "SPRITE",
+			"vertexShader": {
+				"path": "Shader/VS_Sprite.hlsl",
+				"entryPoint": "main",
+				"target": "vs_5_0"
+			},
+			"pixelShader": {
+				"path": "Shader/PS_Sprite.hlsl",
+				"entryPoint": "main",
+				"target": "ps_5_0"
+			}
+		}
+	]
+}

@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{a351da75-e0e1-4cbd-bcf3-194404ee8120}</ProjectGuid>
+    <RootNamespace>CartooonRevived</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;LOGVIEWER_PATH=L"$(SolutionDir.Replace(\, /))LogViewer.exe";_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\DXLib\directxtk\include;C:\asio-1.36.0\include;C:\JsonLib\include;C:\DXLib\assimp\5.2.5\include;C:\DXLib\directxtex\include;C:\NetLib\ultralight\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\DXLib\directxtk\lib\x64\Debug;C:\DXLib\assimp\5.2.5\lib;C:\DXLib\directxtex\lib\x64\debug;C:\NetLib\ultralight\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>assimp-vc143-mtd.lib;Ultralight.lib;UltralightCore.lib;WebCore.lib;AppCore.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>C:\DXLib\directxtk\include;C:\asio-1.36.0\include;C:\JsonLib\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\DXLib\directxtk\lib\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Extensions\HoIP\hoip_client.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="MiUnified\GameObject\Components\Renderer\ModelRenderer.cpp" />
+    <ClCompile Include="MiUnified\GameObject\Components\Renderer\SpriteRenderer.cpp" />
+    <ClCompile Include="MiUnified\GameObject\Components\Renderer\WidgetRenderer.cpp" />
+    <ClCompile Include="MiUnified\GameObject\Components\Transform\Transform.cpp" />
+    <ClCompile Include="MiUnified\GameObject\DataSet\Model\ModelData.cpp" />
+    <ClCompile Include="MiUnified\GameObject\GameObject.cpp" />
+    <ClCompile Include="MiUnified\GameObject\Resource\MeshBuffer.cpp" />
+    <ClCompile Include="MiUnified\GameObject\Resource\TextureManager.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Application\Application.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Graphics\DDevice.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Graphics\GPUTools\DeviceSelector.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Graphics\GraphicResources\RenderTarget.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Graphics\Managers\RenderTargetManager.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Graphics\Profiles\ViewportProfile.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Graphics\Ultralight\UltralightSystem.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Shader\ShaderManager.cpp" />
+    <ClCompile Include="MiUnified\Kernel\Window\Window.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MiUnified\Logger\DebugLog.cpp" />
+    <ClCompile Include="MiUnified\Scene\SceneFader.cpp" />
+    <ClCompile Include="MiUnified\Scene\SceneManager.cpp" />
+    <ClCompile Include="MiUnified\Utilities\GetDeltaTime.cpp" />
+    <ClCompile Include="MiUnified\Utilities\uuid.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Extensions\HoIP\Event\hoip_event.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Extensions\HoIP\hoip_client.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="Extensions\HoIP\hoip_protocol.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="MiUnified\Event\Event.h" />
+    <ClInclude Include="MiUnified\Event\EventDispatcher.h" />
+    <ClInclude Include="MiUnified\Event\EventHandlerMixin.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClInclude>
+    <ClInclude Include="MiUnified\Event\EventVisitor.h" />
+    <ClInclude Include="MiUnified\GameObject\Components\Component.h" />
+    <ClInclude Include="MiUnified\GameObject\Components\Renderer\ModelRenderer.h" />
+    <ClInclude Include="MiUnified\GameObject\Components\Renderer\Renderer.h" />
+    <ClInclude Include="MiUnified\GameObject\Components\Renderer\SpriteRenderer.h" />
+    <ClInclude Include="MiUnified\GameObject\Components\Renderer\WidgetRenderer.h" />
+    <ClInclude Include="MiUnified\GameObject\Components\Transform\Transform.h" />
+    <ClInclude Include="MiUnified\GameObject\DataSet\Model\ModelData.h" />
+    <ClInclude Include="MiUnified\GameObject\DataSet\Texture\Texture.h" />
+    <ClInclude Include="MiUnified\GameObject\GameObject.h" />
+    <ClInclude Include="MiUnified\GameObject\Resource\MeshBuffer.h" />
+    <ClInclude Include="MiUnified\Kernel\Application\Application.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\GPUTools\DeviceSelector.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\GPUTools\sGPUSelectModes.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\GraphicResources\RenderTarget.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\GraphicResources\RenderTargetContext.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\Managers\RenderTargetManager.h" />
+    <ClInclude Include="MiUnified\GameObject\Resource\TextureManager.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\Profiles\ViewportProfile.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\Renderer\RenderContext.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\Renderer\RenderQueue.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\sGraphicSettings.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\DDevice.h" />
+    <ClInclude Include="MiUnified\Kernel\Graphics\Ultralight\UltralightSystem.h" />
+    <ClInclude Include="MiUnified\Kernel\Shader\ShaderCompiler.h" />
+    <ClInclude Include="MiUnified\Kernel\Shader\ShaderLayoutPresets.h" />
+    <ClInclude Include="MiUnified\Kernel\Shader\ShaderManager.h" />
+    <ClInclude Include="MiUnified\Kernel\Shader\ShaderStructs.h" />
+    <ClInclude Include="MiUnified\Logger\DebugLog.h" />
+    <ClInclude Include="MiUnified\Scene\IScene.h" />
+    <ClInclude Include="MiUnified\Scene\SceneFader.h" />
+    <ClInclude Include="MiUnified\Scene\SceneManager.h" />
+    <ClInclude Include="MiUnified\Utilities\PerfMonitor.h" />
+    <ClInclude Include="MiUnified\Utilities\TestCamera.h" />
+    <ClInclude Include="ProjectDefine.h" />
+    <ClInclude Include="MiUnified\Kernel\Window\Window.h" />
+    <ClInclude Include="MiUnified\Utilities\CharConvert.h" />
+    <ClInclude Include="MiUnified\Utilities\ComPtr.h" />
+    <ClInclude Include="MiUnified\Utilities\GetDeltaTime.h" />
+    <ClInclude Include="MiUnified\Utilities\uuid.h" />
+    <ClInclude Include="Scene\TitleScene.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="MiUnified\Kernel\Tobe.md" />
+    <None Include="PostEffects.json" />
+    <None Include="ShaderMap.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="PostEffects\PE_FishEye.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="PostEffects\PE_Sepia.hlsl">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </FxCompile>
+    <FxCompile Include="Shader\PS_Object.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\PS_Sprite.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\VS_Object.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\VS_ObjectTest.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shader\VS_Sprite.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
