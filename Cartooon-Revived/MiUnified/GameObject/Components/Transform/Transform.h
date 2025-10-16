@@ -34,7 +34,9 @@ namespace GameObjectSystem {
 
         XMMATRIX GetLocalMatrix() const;
         XMMATRIX GetWorldMatrix() const;
-
+		Vector3 GetWorldPosition() const;
+		Quaternion GetWorldRotation() const;
+		Vector3 GetWorldScale() const;
     private:
         void MarkDirty() { isDirty = true; }
     };

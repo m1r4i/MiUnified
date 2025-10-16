@@ -9,9 +9,9 @@ GameObject::~GameObject() {
     Release();
 }
 
-void GameObject::Update(float deltaTime) {
+void GameObject::Update(float _deltaTime) {
     for (auto& comp : components_) {
-        if (comp) comp->Update();
+        if (comp) comp->Update(_deltaTime);
     }
 }
 

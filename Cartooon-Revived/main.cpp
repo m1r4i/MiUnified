@@ -19,16 +19,13 @@
 #pragma comment(lib, "DirectXTK.lib")
 #pragma comment(lib, "DirectXTex.lib")
 
-
 // Include Scenes
-#include "Scene/TitleScene.h"
-
+#include "Scene/GameScene.h"
 
 //--- プロトタイプ宣言
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 void SetupTerminateHandler();
 void SetupCrashHandler();
-
 
 //--- エントリポイント
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
@@ -37,7 +34,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     dbg::Logger::Initialize(PROJECT_TITLE, DEBUG_PROJECT_CLIENTID); // ローカルロガー
 
     dbg::Logger::SetMinLevel(dbg::Level::Info);
-
 
     // カレントディレクトリを出力
     {
@@ -50,7 +46,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
             DBG_ERROR("Failed to get current directory");
         }
     }
-
 
     DBG_INFO("Application preparing...");
     SetupTerminateHandler(); 
@@ -69,12 +64,11 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     GameObjectSystem::RenderContext rctx;
     rctx.pDDevice = app.GetDDevice();
 
-
 	//--- SceneManager初期化
     Scene::SceneManager& manager = Scene::SceneManager::Instance();
     manager.Initialize();
-    manager.RegisterScene("Title", std::make_unique<TitleScene>(rctx));
-	manager.SetFirstScene("Title");
+    manager.RegisterScene("Game", std::make_unique<GameScene>(rctx));
+	manager.SetFirstScene("Game");
 
     app.Start();
     app.UnInit();
@@ -86,7 +80,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	dbg::Logger::Shutdown();
 	return 0;
 }
-
 
 //--- terminate ハンドラ
 void SetupTerminateHandler() {
@@ -121,7 +114,7 @@ LONG WINAPI CrashHandler(EXCEPTION_POINTERS* ExceptionInfo) {
     case EXCEPTION_FLT_DIVIDE_BY_ZERO: msg = "Crash: Float Divide by Zero"; break;
     case EXCEPTION_INT_DIVIDE_BY_ZERO: msg = "Crash: Int Divide by Zero"; break;
     default:
-        msg = "Crash: Unknown SEH exception code 0x" + std::to_string(code);
+        msg = "Crash: Unknown SEH exception " + std::to_string(code);
         break;
     }
 

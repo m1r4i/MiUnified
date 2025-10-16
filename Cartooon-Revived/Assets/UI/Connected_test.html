@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AquaDarts Scoreboard</title>
+<style>
+  :root {
+    --primary-glow-color: #00eaff;
+    --secondary-glow-color: #0072ff;
+    --background-start: #0f2027;
+    --background-mid: #203a43;
+    --background-end: #2c5364;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    font-family: 'Poppins', "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+    color: #fff;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--background-start), var(--background-mid), var(--background-end));
+    animation: slow-flow 15s ease-in-out infinite;
+  }
+
+  @keyframes slow-flow {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 0% 100%; }
+    100% { background-position: 0% 0%; }
+  }
+
+  /* ===== ローディング画面 ===== */
+  #loading-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 1s ease; /* ←フェードアウト */
+  }
+
+  #loading-screen .logo {
+    width: 220px;
+    height: auto;
+    animation: pulse 1.8s infinite ease-in-out;
+    filter: drop-shadow(0 0 15px #00eaff);
+  }
+
+  .loading-text {
+    margin-top: 20px;
+    font-size: 24px;
+    letter-spacing: 4px;
+    color: #a8eaff;
+    text-shadow: 0 0 10px #00eaff;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ローディング画面 -->
+<div id="loading-screen">
+  <img src="logo.png" alt="AquaDarts Logo" class="logo">
+  <div class="loading-text">CONNECTED</div>
+  <p>Ver 0.2.1003.02α</p>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const loader = document.getElementById("loading-screen");
+  const main = document.getElementById("main-content");
+
+  setTimeout(() => {
+    loader.style.opacity = "0";   // ローディングを1秒かけてフェードアウト
+    main.style.opacity = "1";     // 同時に本体をフェードイン
+  }, 2000); // ロゴ表示時間を調整
+
+  // フェードアウト完了後に要素を消す
+  loader.addEventListener("transitionend", () => {
+    loader.style.display = "none";
+  });
+</script>
+
+</body>
+</html>

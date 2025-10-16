@@ -60,3 +60,25 @@ XMMATRIX Transform::GetWorldMatrix() const {
     }
     return local;
 }
+
+Vector3 Transform::GetWorldPosition() const {
+    XMMATRIX worldMatrix = GetWorldMatrix();
+    XMFLOAT3 pos;
+    XMStoreFloat3(&pos, worldMatrix.r[3]);
+    return Vector3(pos.x, pos.y, pos.z);
+}
+
+Quaternion Transform::GetWorldRotation() const {
+    if (parent) {
+        return rotationQuat * parent->GetWorldRotation();
+    }
+    return rotationQuat;
+}
+
+Vector3 Transform::GetWorldScale() const {
+    if (parent) {
+        Vector3 parentScale = parent->GetWorldScale();
+        return Vector3(scale.x * parentScale.x, scale.y * parentScale.y, scale.z * parentScale.z);
+    }
+    return scale;
+}

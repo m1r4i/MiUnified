@@ -26,6 +26,8 @@ HOIPDRUNK      = 0x13
 DISCOVER_PORT = 20000
 DATA_PORT     = 30000  # サーバのデータ通信用ポート（固定）
 
+HEARTBEAT_TIMEOUT = 5.0  # ハートビートタイムアウト時間
+
 # ===== ユーティリティ =====
 def pack_header(msg_type, payload=b"", seq=0):
     ts = int(time.time() * 1000) & 0xFFFFFFFF
@@ -79,6 +81,10 @@ class HoIPServer:
         self._ack_waiters = {}
         self._ack_lock = threading.Lock()
 
+        # ハートビート監視用
+        self._heartbeat_thread = None
+        self._heartbeat_stop = threading.Event()
+
         threading.Thread(target=self._listen_discover, daemon=True).start()
         threading.Thread(target=self._listen_data, daemon=True).start()
 
@@ -120,20 +126,34 @@ class HoIPServer:
 
                 src_port = addr[1]
                 chosen = payload_port if payload_port else src_port
-                self.client_addr = (addr[0], chosen)
-                print(f"[Server] StartTracking src={addr} payload-port={payload_port} -> use {self.client_addr}")
-
+                new_client_addr = (addr[0], chosen)
+                
+                # 新規接続 or 再接続
+                is_reconnect = (self.client_addr is not None and 
+                              self.client_addr != new_client_addr and 
+                              self.tracking)
+                
+                if is_reconnect:
+                    print(f"[Server] Client reconnecting: {self.client_addr} -> {new_client_addr}")
+                    # 既存セッションをクリーンアップ
+                    self._cleanup_session()
+                else:
+                    print(f"[Server] StartTracking src={addr} payload-port={payload_port} -> use {new_client_addr}")
+                
+                self.client_addr = new_client_addr
                 self.tracking = True
                 self.last_heartbeat = time.time()
                 self._start_sender()
+                self._start_heartbeat_monitor()
 
             elif msg_type == HOIPDECORATED:
-                self.last_heartbeat = time.time()
+                # ハートビート受信
+                if addr[0] == self.client_addr[0] if self.client_addr else False:
+                    self.last_heartbeat = time.time()
 
             elif msg_type == HOIPCOMPLETE:
-                print("[Server] Session complete")
-                self.tracking = False
-                self._stop_sender()
+                print("[Server] Session complete from client")
+                self._cleanup_session()
 
             elif msg_type == HOIPDRUNK:
                 with self._ack_lock:
@@ -141,6 +161,44 @@ class HoIPServer:
                 if evt:
                     evt.set()
                 print(f"[Server] ACK received for seq={seq}")
+
+    # ---- セッションクリーンアップ ----
+    def _cleanup_session(self):
+        """現在のセッションをクリーンアップ"""
+        print("[Server] Cleaning up session")
+        self.tracking = False
+        self._stop_sender()
+        self._stop_heartbeat_monitor()
+        
+        # ACK待ちをクリア
+        with self._ack_lock:
+            for evt in self._ack_waiters.values():
+                evt.set()
+            self._ack_waiters.clear()
+
+    # ---- ハートビート監視 ----
+    def _start_heartbeat_monitor(self):
+        """ハートビート監視スレッドを開始"""
+        if self._heartbeat_thread and self._heartbeat_thread.is_alive():
+            return
+        self._heartbeat_stop.clear()
+        self._heartbeat_thread = threading.Thread(target=self._monitor_heartbeat, daemon=True)
+        self._heartbeat_thread.start()
+
+    def _stop_heartbeat_monitor(self):
+        """ハートビート監視スレッドを停止"""
+        self._heartbeat_stop.set()
+
+    def _monitor_heartbeat(self):
+        """ハートビートタイムアウトを監視"""
+        while not self._heartbeat_stop.is_set():
+            time.sleep(1.0)
+            if self.tracking:
+                elapsed = time.time() - self.last_heartbeat
+                if elapsed > HEARTBEAT_TIMEOUT:
+                    print(f"[Server] Heartbeat timeout ({elapsed:.1f}s > {HEARTBEAT_TIMEOUT}s)")
+                    print("[Server] Client disconnected, waiting for reconnection...")
+                    self._cleanup_session()
 
     # ---- HandData送信 ----
     def _start_sender(self):
@@ -159,29 +217,36 @@ class HoIPServer:
 
     def _send_handdata_loop(self):
         tick = 1.0 / 20.0
+        consecutive_errors = 0
+        max_errors = 5
+        
         while not self._sender_stop.is_set():
             if self.tracking and self.client_addr:
-                if time.time() - self.last_heartbeat > 5.0:
-                    print("[Server] Heartbeat timeout, closing session")
-                    self.tracking = False
-
                 with self._latest_lock:
                     payload_dict = self._latest_hand_data
+                    
                 if payload_dict is not None:
                     self.seq += 1
                     body = pack_handdata_payload(payload_dict)
                     pkt  = pack_header(HANDDATA, body, self.seq)
                     try:
                         self.data_socket.sendto(pkt, self.client_addr)
-                        # print(f"[Server] Sent HANDDATA seq={self.seq}")
+                        consecutive_errors = 0  # 成功したらカウンタリセット
                     except Exception as e:
-                        print(f"[Server] send HANDDATA error: {e}")
+                        consecutive_errors += 1
+                        print(f"[Server] send HANDDATA error ({consecutive_errors}/{max_errors}): {e}")
+                        
+                        # 連続エラーが続いたら切断扱い
+                        if consecutive_errors >= max_errors:
+                            print("[Server] Too many send errors, assuming client disconnected")
+                            self._cleanup_session()
+                            break
             time.sleep(tick)
 
     # ---- 投擲イベント送信（ACK必須） ----
     def send_throw_event(self, event_dict: dict):
-        if not self.client_addr:
-            print("[Server] No client to send throw event.")
+        if not self.client_addr or not self.tracking:
+            print("[Server] No active client to send throw event.")
             return
 
         self.seq += 1
@@ -195,22 +260,28 @@ class HoIPServer:
 
         def resend():
             deadline = time.time() + 1.0
-            while not ack_evt.is_set() and time.time() < deadline:
+            retries = 0
+            max_retries = 10
+            
+            while not ack_evt.is_set() and time.time() < deadline and retries < max_retries:
                 try:
                     self.data_socket.sendto(packet, self.client_addr)
-                    # print(f"[Server] Sent HOIPSHAKED seq={seq_local}")
+                    retries += 1
                 except Exception as e:
                     print(f"[Server] send HOIPSHAKED error: {e}")
+                    # 送信エラーが続く場合は切断と判断
+                    if retries >= 3:
+                        print("[Server] Send errors suggest client disconnected")
+                        break
                 ack_evt.wait(0.1)
 
             with self._ack_lock:
                 self._ack_waiters.pop(seq_local, None)
+                
             if not ack_evt.is_set():
                 print(f"[Server] HOIPSHAKED seq={seq_local} timed out (no ACK)")
 
         threading.Thread(target=resend, daemon=True).start()
-
-
 
 
 # ====== 可搬な平滑化（scipy があれば使う） ======
@@ -477,6 +548,13 @@ def draw_recording_status(image, active):
         cv2.putText(image, 'REC', (image.shape[1] - 60, 80),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
 
+def draw_connection_status(image, server):
+    """接続状態を表示"""
+    status_color = (0, 255, 0) if server.tracking else (128, 128, 128)
+    status_text = "Connected" if server.tracking else "Waiting..."
+    cv2.putText(image, f'Client: {status_text}', (30, 60), 
+                cv2.FONT_HERSHEY_SIMPLEX, 0.6, status_color, 2)
+
 # ===== 起動 =====
 if __name__ == "__main__":
     # ====== メイン ======
@@ -485,14 +563,14 @@ if __name__ == "__main__":
         print("カメラを開けませんでした")
         exit()
 
-    print("ダーツ投げ動作検出開始（改良版・左手座標系）")
+    print("ダーツ投げ動作検出開始（改良版・左手座標系・再接続対応）")
     print("ESCキーで終了")
 
     rec_start_time = 0.0
     cooldown_until = 0.0
 
     server = HoIPServer()
-    print("[Server] Running...")
+    print("[Server] Running with reconnection support...")
 
     while True:
         ret, frame = cap.read()
@@ -532,7 +610,6 @@ if __name__ == "__main__":
 
             server.update_hand_data(hand_data)
 
-
             # 状態判定用
             is_open = is_hand_open(hand_landmarks)
             tnow = now()
@@ -553,7 +630,6 @@ if __name__ == "__main__":
                         state = State.PREPARING
                         last_state_change = tnow
                         print("記録開始")
-                    # else: 待機
 
                 elif state == State.PREPARING:
                     # タイムアウト
@@ -666,14 +742,12 @@ if __name__ == "__main__":
 
         # 描画
         draw_recording_status(image, state == State.PREPARING)
-        draw_analysis_info(
-            image,
-            state,
-        )
+        draw_analysis_info(image, state)
+        draw_connection_status(image, server)
         cv2.putText(image, 'Close hand to start, open to analyze',
                     (10, image.shape[0] - 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
-        cv2.imshow("Dart Throw Analysis (Improved)", image)
+        cv2.imshow("Dart Throw Analysis (Reconnection Support)", image)
         if cv2.waitKey(1) & 0xFF == 27:
             break
 

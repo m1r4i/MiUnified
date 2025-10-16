@@ -19,18 +19,18 @@ namespace GameObjectSystem {
 
     class GameObject final {
     public:
-        GameObject(const std::string& name = "GameObject")
-            : name_(name), active_(true) {
+        GameObject(const std::string& _name = "GameObject")
+            : name_(_name), active_(true) {
         }
         ~GameObject();
 
-        void Update(float deltatime);
+        void Update(float _deltatime);
         void Release();
 
         template<typename T, typename... Args>
-        T* AddComponent(Args&&... args) {
+        T* AddComponent(Args&&... _args) {
             static_assert(std::is_base_of<Component, T>::value, "T must be a Component");
-            auto comp = std::make_unique<T>(std::forward<Args>(args)...);
+            auto comp = std::make_unique<T>(std::forward<Args>(_args)...);
             comp->owner_ = this;
             T* ptr = comp.get();
             components_.push_back(std::move(comp));
@@ -49,7 +49,7 @@ namespace GameObjectSystem {
         }
 
         bool IsActive() const { return active_; }
-        void SetActive(bool active) { active_ = active; }
+        void SetActive(bool _active) { active_ = _active; }
         const std::string& GetName() const { return name_; }
 
     private:
